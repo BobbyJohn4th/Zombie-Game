@@ -8,6 +8,10 @@
 radius = 41.0
 height = 134.0
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_cnvb3"]
+radius = 41.0
+height = 124.0
+
 [node name="Player" type="CharacterBody2D" unique_id=725410085]
 script = ExtResource("1_onrkg")
 
@@ -21,3 +25,13 @@ position = Vector2(-2, -39)
 shape = SubResource("CapsuleShape2D_65bor")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1718742347]
+
+[node name="HurtBox" type="Area2D" parent="." unique_id=127303586]
+unique_name_in_owner = true
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=1926714699]
+position = Vector2(-3, -42)
+shape = SubResource("CapsuleShape2D_cnvb3")
+debug_color = Color(0.8550568, 0.32729223, 0.44737393, 0.41960785)

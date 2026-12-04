@@ -5,18 +5,19 @@
 [ext_resource type="PackedScene" uid="uid://tbbmih0cm88a" path="res://mob.tscn" id="3_cnif1"]
 
 [node name="Game" type="Node2D" unique_id=1996945448]
+position = Vector2(70, 16)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2080551125]
 layer = -30
 
 [node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1377167928]
-offset_left = -104.0
-offset_top = -123.0
-offset_right = 2067.0
-offset_bottom = 1192.0
+offset_left = -121.0
+offset_top = -67.0
+offset_right = 2050.0
+offset_bottom = 1248.0
 
 [node name="Player" parent="." unique_id=725410085 instance=ExtResource("1_8nh12")]
-position = Vector2(915, 557)
+position = Vector2(925, 564)
 
 [node name="StaticBody2D" parent="." unique_id=1173321167 instance=ExtResource("2_71pj7")]
 position = Vector2(519, 415)
