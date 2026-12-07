@@ -8,7 +8,6 @@ radius = 13.0
 
 [node name="Bullet" type="Area2D" unique_id=682849877]
 top_level = true
-position = Vector2(-2, -1)
 collision_layer = 0
 collision_mask = 3
 script = ExtResource("1_v8qja")

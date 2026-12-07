@@ -12,6 +12,16 @@ height = 134.0
 radius = 41.0
 height = 124.0
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_i3pqv"]
+bg_color = Color(0.34407574, 0.34407577, 0.3440756, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hqtel"]
+bg_color = Color(0, 0.72184384, 0.29669008, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
 [node name="Player" type="CharacterBody2D" unique_id=725410085]
 script = ExtResource("1_onrkg")
 
@@ -35,3 +45,14 @@ collision_mask = 2
 position = Vector2(-3, -42)
 shape = SubResource("CapsuleShape2D_cnvb3")
 debug_color = Color(0.8550568, 0.32729223, 0.44737393, 0.41960785)
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=1522790431]
+unique_name_in_owner = true
+offset_left = -118.0
+offset_top = -140.0
+offset_right = 105.0
+offset_bottom = -113.0
+theme_override_styles/background = SubResource("StyleBoxFlat_i3pqv")
+theme_override_styles/fill = SubResource("StyleBoxFlat_hqtel")
+value = 100.0
+show_percentage = false

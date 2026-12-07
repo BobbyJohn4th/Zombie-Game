@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://d4kvr0n1601up" path="res://gun.gd" id="1_dk5gl"]
 [ext_resource type="Texture2D" uid="uid://coon1w77o334i" path="res://pistol/pistol.png" id="1_vk1bi"]
-[ext_resource type="PackedScene" uid="uid://c16nnq78q1k0k" path="res://bullet.tscn" id="3_kw0bs"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_65bor"]
 radius = 282.11346
@@ -26,10 +25,8 @@ texture = ExtResource("1_vk1bi")
 unique_name_in_owner = true
 position = Vector2(25, -10)
 
-[node name="Bullet" parent="WeaponPivot/Pistol/ShootingPoint" unique_id=682849877 instance=ExtResource("3_kw0bs")]
-position = Vector2(101, -30)
-
 [node name="Timer" type="Timer" parent="." unique_id=935289172]
 wait_time = 0.263
+autostart = true
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
