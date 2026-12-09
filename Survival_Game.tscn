@@ -1,11 +1,18 @@
 [gd_scene format=3 uid="uid://bcblvfc0b5pik"]
 
 [ext_resource type="PackedScene" uid="uid://cqiwuu7qgkag3" path="res://player.tscn" id="1_8nh12"]
+[ext_resource type="Script" uid="uid://dyfg4wjgnr16" path="res://survival_game.gd" id="1_fye5w"]
 [ext_resource type="PackedScene" uid="uid://bjikfwm78hr8n" path="res://Pine_Tree.tscn" id="2_71pj7"]
-[ext_resource type="PackedScene" uid="uid://tbbmih0cm88a" path="res://mob.tscn" id="3_cnif1"]
+
+[sub_resource type="Curve2D" id="Curve2D_o3asn"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -267, -149, 0, 0, 0, 0, 2093, -139, 0, 0, 0, 0, 2156, -143, 0, 0, 0, 0, 2150, 1311, 0, 0, 0, 0, -311, 1338, 0, 0, 0, 0, -242, -141)
+}
+point_count = 6
 
 [node name="Game" type="Node2D" unique_id=1996945448]
 position = Vector2(70, 16)
+script = ExtResource("1_fye5w")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2080551125]
 layer = -30
@@ -18,6 +25,17 @@ offset_bottom = 1248.0
 
 [node name="Player" parent="." unique_id=725410085 instance=ExtResource("1_8nh12")]
 position = Vector2(925, 564)
+
+[node name="Path2D" type="Path2D" parent="Player" unique_id=786025855]
+position = Vector2(-928.1516, -563.5992)
+scale = Vector2(0.9898662, 1.00269)
+curve = SubResource("Curve2D_o3asn")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="Player/Path2D" unique_id=646288573]
+unique_name_in_owner = true
+position = Vector2(2154.4648, 228.97623)
+rotation = 1.5749228
+progress = 2795.12
 
 [node name="StaticBody2D" parent="." unique_id=1173321167 instance=ExtResource("2_71pj7")]
 position = Vector2(519, 415)
@@ -46,11 +64,37 @@ position = Vector2(346, 258)
 [node name="StaticBody2D9" parent="." unique_id=919260840 instance=ExtResource("2_71pj7")]
 position = Vector2(258, 758)
 
-[node name="Mob" parent="." unique_id=710258341 instance=ExtResource("3_cnif1")]
-position = Vector2(648, 628)
+[node name="Timer" type="Timer" parent="." unique_id=1244975558]
+wait_time = 0.34400000000000003
+autostart = true
 
-[node name="Mob2" parent="." unique_id=1214955480 instance=ExtResource("3_cnif1")]
-position = Vector2(890, 782)
+[node name="GameOver" type="CanvasLayer" parent="." unique_id=382121709]
+unique_name_in_owner = true
+visible = false
 
-[node name="Mob3" parent="." unique_id=2118428485 instance=ExtResource("3_cnif1")]
-position = Vector2(1384, 576)
+[node name="ColorRect" type="ColorRect" parent="GameOver" unique_id=256976474]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.42745098)
+
+[node name="Label" type="Label" parent="GameOver/ColorRect" unique_id=1177813119]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -46.0
+offset_top = -11.5
+offset_right = 46.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 280
+text = "GAME OVER"
+
+[connection signal="health_depleted" from="Player" to="." method="_on_player_health_depleted"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
