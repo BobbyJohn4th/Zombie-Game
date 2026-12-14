@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://coon1w77o334i" path="res://pistol/pistol.png" id="1_vk1bi"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_65bor"]
-radius = 389.1285
+radius = 559.2584
 
 [node name="Gun" type="Area2D" unique_id=1788094390]
 collision_layer = 0
